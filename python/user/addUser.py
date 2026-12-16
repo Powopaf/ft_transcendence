@@ -35,7 +35,7 @@ class UserCreated(BaseModel):
 def create_user(user: UserCreate):
     password_hash = password_hasher.hash(user.password)
     with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
-        row = conn.execute(
+        row = conn.execute( 
         """
         INSERT INTO users (username, email, password_hash, display_name, bio)
         VALUES (%s, %s, %s, %s, %s)
