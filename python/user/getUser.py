@@ -1,7 +1,5 @@
 # pyrefly: ignore[missing-import]
-from attr import field
 from datetime import datetime
-from rich.jupyter import display
 #pyrefly: ignore[missing-import]
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
@@ -33,7 +31,7 @@ def get_user(username: str):
             FROM users
             WHERE username = %s
             """,
-            (username)
+            (username,)
         ).fetchone()
         if row is None:
             raise HTTPException(status_code=404, detail="User not found")
