@@ -29,5 +29,21 @@ services:
       db:
         condition: service_healthy
 
+  # Runs once on every `docker compose up`, then stops (that's normal).
+  # It fills the `places` table from data/acceslibre.csv, but only if the
+  # table is still empty, so later starts are instant.
+  # See its output with:  docker compose logs importer
+  importer:
+    build: ./python
+    restart: "no"
+    command: ["python", "import_acceslibre.py", "/data/acceslibre.csv", "--if-empty"]
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+    volumes:
+      - ./data:/data:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   pgdata:
